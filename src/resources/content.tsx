@@ -64,12 +64,16 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        <Text as="p" variant="body-default-l">
-          I&apos;m a Computer Science student at William Jewell College focused on building rigorous
-          AI systems and production software. My current research studies neural approaches to
-          partial differential equations, while my engineering work spans agentic AI, marketplace
-          infrastructure, payments, geospatial search, and reproducible experimentation.
-        </Text>
+      <Text as="p" variant="body-default-l">
+      I&apos;m a Computer Science student at William Jewell College with interests
+      in artificial intelligence, applied mathematics, computational biology,
+      and software engineering. My current research investigates the accuracy
+      and convergence of numerical methods for solving partial differential
+      equations, with a growing interest in scientific machine learning and
+      its applications to biological systems. Beyond research, I build
+      production-grade software spanning agentic AI, marketplace infrastructure,
+      payment systems, geospatial search, and scalable full-stack applications.
+      </Text>
         <SmartLink
           href="/gallery"
           prefixIcon="gallery"
