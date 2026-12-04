@@ -45,9 +45,9 @@ const social: Social = [
 const about: About = {
   path: "/",
   label: "About",
-  title: "About Eugene Lotsu",
+  title: "Eugene Lotsu | Software Engineer & Computational Researcher",
   description:
-    "Learn about Eugene Lotsu's research, software engineering experience, education, and technical skills.",
+    "Eugene Lotsu is a software engineer and computational researcher building agentic AI systems, and scientific computing tools.",
   tableOfContent: {
     display: true,
     subItems: false,
@@ -299,7 +299,7 @@ const about: About = {
 const work: Work = {
   path: "/work",
   label: "Work",
-  title: "Projects - Eugene Lotsu",
+  title: "AI & Software Engineering Projects | Eugene Lotsu",
   description:
     "Selected AI research, agentic systems, data platforms, and software engineering projects by Eugene Lotsu.",
 };
