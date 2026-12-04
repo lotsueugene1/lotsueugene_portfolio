@@ -29,6 +29,8 @@ export type Person = {
   locationLabel?: string;
   /** Public phone number */
   phone?: string;
+  /** Public profiles that identify the same person */
+  sameAs?: string[];
   /** Languages spoken */
   languages?: string[];
   /**

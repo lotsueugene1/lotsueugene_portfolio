@@ -9,6 +9,11 @@ const person: Person = {
   avatar: "/images/eugene/profile.jpg",
   email: "lotsueugene@gmail.com",
   phone: "+1 (816) 977-5825",
+  sameAs: [
+    "https://github.com/lotsueugene1",
+    "https://www.linkedin.com/in/lotsueugene",
+    "https://builder.aws.com/community/%40eugenelotsu",
+  ],
   location: "America/Chicago",
   locationLabel: "Liberty, Missouri",
   languages: ["English"],

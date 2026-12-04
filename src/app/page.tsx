@@ -9,12 +9,12 @@ import {
   Tag,
   Text,
   Meta,
-  Schema,
   Row,
   RevealFx,
 } from "@once-ui-system/core";
 import { baseURL, about, person, social } from "@/resources";
 import TableOfContents from "@/components/about/TableOfContents";
+import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/about/about.module.scss";
 import React from "react";
 
@@ -36,6 +36,41 @@ export async function generateMetadata() {
 }
 
 export default function About() {
+  const profileSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${baseURL}${about.path}`,
+    name: about.title,
+    description: about.description,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${baseURL}${about.path}#person`,
+      name: person.name,
+      givenName: person.firstName,
+      familyName: person.lastName,
+      jobTitle: person.role,
+      url: `${baseURL}${about.path}`,
+      image: `${baseURL}${person.avatar}`,
+      sameAs: person.sameAs,
+      homeLocation: {
+        "@type": "Place",
+        name: person.locationLabel,
+      },
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "William Jewell College",
+        url: "https://www.jewell.edu/",
+      },
+      knowsAbout: [
+        "Software engineering",
+        "Artificial intelligence",
+        "Scientific computing",
+        "Computational biology",
+        "Numerical methods",
+      ],
+    },
+  };
+
   const structure = [
     {
       title: about.intro.title,
@@ -60,19 +95,7 @@ export default function About() {
   ];
   return (
     <Column maxWidth="m">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        title={about.title}
-        description={about.description}
-        path={about.path}
-        image={`/api/og/generate?title=${encodeURIComponent(about.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+      <JsonLd id="profile-page-schema" data={profileSchema} />
       {about.tableOfContent.display && (
         <Column
           left="0"
