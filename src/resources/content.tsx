@@ -43,7 +43,7 @@ const social: Social = [
 ];
 
 const about: About = {
-  path: "/about",
+  path: "/",
   label: "About",
   title: "About Eugene Lotsu",
   description:

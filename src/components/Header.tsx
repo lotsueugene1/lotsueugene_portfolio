@@ -86,22 +86,22 @@ export const Header = () => {
             zIndex={1}
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
-              {routes["/about"] && (
+              {routes["/"] && (
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="person"
-                      href="/about"
+                      href={about.path}
                       label={about.label}
-                      selected={pathname === "/about"}
+                      selected={pathname === about.path}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       size="l"
                       prefixIcon="person"
-                      href="/about"
-                      selected={pathname === "/about"}
+                      href={about.path}
+                      selected={pathname === about.path}
                     />
                   </Row>
                 </>

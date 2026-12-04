@@ -10,9 +10,9 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: "/",
-        destination: "/about",
-        permanent: false,
+        source: "/about",
+        destination: "/",
+        permanent: true,
       },
     ];
   },
@@ -20,19 +20,19 @@ const nextConfig = {
     return [
       {
         source: "/about/res",
-        destination: "/about",
+        destination: "/",
       },
       {
         source: "/about/swe",
-        destination: "/about",
+        destination: "/",
       },
       {
         source: "/about/bids",
-        destination: "/about",
+        destination: "/",
       },
       {
         source: "/about/brainlab",
-        destination: "/about",
+        destination: "/",
       },
     ];
   },

@@ -11,7 +11,7 @@ import {
 const baseURL: string = "https://lotsueugene.vercel.app";
 
 const routes: RoutesConfig = {
-  "/about": true,
+  "/": true,
   "/work": true,
   "/gallery": true,
   "/music": true,
