@@ -5,7 +5,7 @@ const person: Person = {
   firstName: "Eugene",
   lastName: "Lotsu",
   name: "Eugene Lotsu",
-  role: "Software Engineer & AI/ML Researcher",
+  role: "Software Engineer & Computational Researcher",
   avatar: "/images/eugene/profile.jpg",
   email: "lotsueugene@gmail.com",
   phone: "+1 (816) 977-5825",
