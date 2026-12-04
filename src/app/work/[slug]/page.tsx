@@ -17,9 +17,17 @@ import {
 } from "@once-ui-system/core";
 import { baseURL, about, person, work } from "@/resources";
 import { ScrollToHash, CustomMDX } from "@/components";
+import { JsonLd } from "@/components/JsonLd";
 import { Metadata } from "next";
 import { Projects } from "@/components/work/Projects";
 import styles from "./project.module.scss";
+
+function formatDate(date: string) {
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "work", "projects"]);
@@ -81,8 +89,28 @@ export default async function Project({
       src: person.avatar,
     })) || [];
 
+  const updatedAt = post.metadata.updatedAt || post.metadata.publishedAt;
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Projects",
+        item: `${baseURL}${work.path}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: post.metadata.title,
+      },
+    ],
+  };
+
   return (
     <Column className={styles.page} as="section" maxWidth="m" horizontal="center" gap="l">
+      <JsonLd id={`project-breadcrumb-${post.slug}`} data={breadcrumbSchema} />
       <Schema
         as="blogPosting"
         baseURL={baseURL}
@@ -90,7 +118,7 @@ export default async function Project({
         title={post.metadata.title}
         description={post.metadata.summary}
         datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
+        dateModified={updatedAt}
         image={
           post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
         }
@@ -109,6 +137,15 @@ export default async function Project({
         </Heading>
         <Text variant="body-default-l" onBackground="neutral-weak" align="center">
           {post.metadata.summary}
+        </Text>
+        <Text variant="label-default-m" onBackground="neutral-weak" align="center">
+          Published <time dateTime={post.metadata.publishedAt}>{formatDate(post.metadata.publishedAt)}</time>
+          {updatedAt !== post.metadata.publishedAt && (
+            <>
+              {" · Updated "}
+              <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
+            </>
+          )}
         </Text>
       </Column>
       {post.metadata.team && post.metadata.team.length > 0 && (
