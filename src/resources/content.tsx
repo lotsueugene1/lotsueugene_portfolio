@@ -185,9 +185,6 @@ const about: About = {
           <>
             <strong>B.S. in Computer Science</strong>
             <br />
-            Expected graduation: December 2027
-            <br />
-            <br />
             <strong>Relevant coursework</strong>
             <br />
             Data Structures and Algorithms
