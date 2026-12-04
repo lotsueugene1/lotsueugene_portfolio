@@ -100,17 +100,26 @@ const about: About = {
         role: "Undergraduate Research Fellow",
         achievements: [
           <>
-            Investigating neural-network approaches for solving partial differential equations,
-            including PINNs, Fourier Neural Operators, DeepONet, and variational PINNs.
+            Investigating the accuracy and convergence of the Variational
+            Iteration Method (VIM) for solving partial differential equations,
+            with an emphasis on heat and wave equations
           </>,
           <>
-            Building a Python scientific-computing framework with NumPy and SciPy to benchmark
-            learned solutions against numerical methods and evaluate error, convergence, and model
-            behavior.
+            Developing reproducible computational experiments using SageMath,
+            Python, NumPy, and Matplotlib to benchmark approximate solutions
+            against analytical solutions and quantify convergence behavior
+            across multiple error tolerances.
           </>,
           <>
-            Conducted and annotated a literature review of 10 research papers while developing a
-            reproducible workflow with Jupyter, R/Quarto, and Git toward a formal paper.
+            Analyzing the effects of initial conditions, frequency, and
+            amplitude on convergence rates, finding that higher-frequency
+            initial conditions require more iterations to achieve comparable
+            accuracy.
+          </>,
+          <>
+          Conducting literature reviews on numerical methods and scientific
+          machine learning, including Physics-Informed Neural Networks
+          (PINNs), Fourier Neural Operators (FNOs), and DeepONet.
           </>,
         ],
         images: [],
