@@ -6,13 +6,20 @@ import { getPlaylistAvailability } from "@/lib/spotify-playlist";
 import styles from "./page.module.scss";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: music.title,
     description: music.description,
     baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(music.title)}`,
     path: music.path,
   });
+
+  return {
+    ...metadata,
+    alternates: {
+      canonical: `${baseURL}${music.path}`,
+    },
+  };
 }
 
 export default async function MusicPage() {

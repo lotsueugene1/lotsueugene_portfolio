@@ -43,13 +43,21 @@ export async function generateMetadata({
 
   if (!post) return {};
 
-  return Meta.generate({
+  const path = `${work.path}/${post.slug}`;
+  const metadata = Meta.generate({
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
     image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
-    path: `${work.path}/${post.slug}`,
+    path,
   });
+
+  return {
+    ...metadata,
+    alternates: {
+      canonical: `${baseURL}${path}`,
+    },
+  };
 }
 
 export default async function Project({

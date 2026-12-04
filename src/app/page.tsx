@@ -19,13 +19,20 @@ import styles from "@/components/about/about.module.scss";
 import React from "react";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: about.title,
     description: about.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,
     path: about.path,
   });
+
+  return {
+    ...metadata,
+    alternates: {
+      canonical: `${baseURL}${about.path}`,
+    },
+  };
 }
 
 export default function About() {
