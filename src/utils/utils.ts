@@ -14,6 +14,7 @@ type Metadata = {
   subtitle?: string;
   publishedAt: string;
   updatedAt?: string;
+  order?: number;
   summary: string;
   image?: string;
   images: string[];
@@ -46,6 +47,7 @@ function readMDXFile(filePath: string) {
     subtitle: data.subtitle || "",
     publishedAt: data.publishedAt,
     updatedAt: data.updatedAt || "",
+    order: typeof data.order === "number" ? data.order : 0,
     summary: data.summary || "",
     image: data.image || "",
     images: data.images || [],
