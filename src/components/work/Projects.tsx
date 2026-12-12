@@ -16,6 +16,7 @@ export function Projects({ range, exclude }: ProjectsProps) {
 
   const sortedProjects = allProjects.sort(
     (a, b) =>
+      (a.metadata.order ?? 0) - (b.metadata.order ?? 0) ||
       new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
   );
 
