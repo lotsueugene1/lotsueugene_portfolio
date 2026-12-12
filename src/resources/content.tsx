@@ -135,9 +135,12 @@ const about: About = {
         role: "Software Engineer",
         achievements: [
           <>
-            Architected and shipped a production local-services marketplace in Next.js, TypeScript,
-            and PostgreSQL with a timezone-aware booking engine spanning six service types,
-            concurrent cart holds, resource allocation, and PostGIS search.
+            Architected and shipped the{" "}
+            <SmartLink href="/work/vecinti-marketplace">
+              VECINTI marketplace and agent platform
+            </SmartLink>{" "}
+            in Next.js, TypeScript, and PostgreSQL with a timezone-aware booking engine spanning six
+            service types, concurrent cart holds, resource allocation, and PostGIS search.
           </>,
           <>
             Built an Amazon Bedrock agent with 35 tools, scoped permissions, and human approval for
@@ -158,7 +161,11 @@ const about: About = {
         achievements: [
           <>
             Investigated how real-world image transformations affect CLIP-based AI-generated image
-            detectors; the work was recognized among the Top 100 submissions.
+            detectors in a{" "}
+            <SmartLink href="/work/clip-detector-robustness">
+              robustness study with more than 120,000 evaluations
+            </SmartLink>
+            ; the work was recognized among the Top 100 submissions.
           </>,
           <>
             Designed a PyTorch and scikit-learn pipeline that ran 120,000+ image evaluations across
@@ -229,7 +236,8 @@ const about: About = {
             <br />
             Dean&apos;s List for four consecutive semesters
             <br />
-            Selected participant, HackMIT 2026
+            Selected participant, HackMIT 2026, where I built{" "}
+            <SmartLink href="/work/structor">STRUCTOR</SmartLink>
           </>
         ),
       },
